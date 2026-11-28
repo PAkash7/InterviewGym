@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · PrepClay</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='20' fill='%237c6cf2'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-wrap">
+    <section class="auth-side">
+      <div class="brand"><span class="brand-blob">P</span><span class="brand-name">PrepClay</span></div>
+      <h1>Your daily interview prep, kept private.</h1>
+      <p class="muted">DSA in Python, ML, AI, Git, Docker, backend, CI/CD, system design, databases and DevOps — with a streak heatmap and an auto-checker for correctness and time complexity.</p>
+      <ul class="auth-points">
+        <li><span class="bubble" style="background:#ffc4b0">🔐</span>Password + emailed one-time code on every sign-in</li>
+        <li><span class="bubble" style="background:#b9ead7">🗂️</span>Progress stored per account, never shared</li>
+        <li><span class="bubble" style="background:#cfc4ff">🔥</span>Daily counter and streaks</li>
+      </ul>
+    </section>
+
+    <section class="clay auth-card" aria-live="polite">
+      <!-- step 1: credentials -->
+      <div id="stepCreds">
+        <div class="nav auth-tabs" role="tablist">
+          <a href="#" role="tab" data-mode="login" class="active">Sign in</a>
+          <a href="#" role="tab" data-mode="register">Create account</a>
+        </div>
+        <form id="credForm" novalidate>
+          <label class="field"><span id="userLabel">Username or email</span>
+            <input class="search" name="username" autocomplete="username" required maxlength="254" placeholder="e.g. akash_dev or you@example.com"></label>
+          <label class="field"><span>Password</span>
+            <input class="search" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
+          <div class="reg-only" hidden>
+            <label class="field"><span>Confirm password</span>
+              <input class="search" name="password2" type="password" autocomplete="new-password" maxlength="128" placeholder="Repeat password"></label>
+            <label class="field"><span>Email <small>(sign-in codes are sent here)</small></span>
+              <input class="search" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
+          </div>
+          <div class="auth-error" id="credError" hidden></div>
+          <button class="btn btn-primary auth-submit" id="credBtn" type="submit">Continue →</button>
+        </form>
+      </div>
+
+      <!-- step 2: OTP -->
+      <div id="stepOtp" hidden>
+        <button class="btn btn-sm" id="backBtn" type="button">← Back</button>
+        <h2 style="margin:18px 0 6px">Enter your code</h2>
+        <p class="muted" id="otpWhere" style="margin:0 0 16px"></p>
+        <div class="dev-otp" id="devOtp" hidden></div>
+        <form id="otpForm" novalidate>
+          <div class="otp-boxes" id="otpBoxes">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <div class="auth-error" id="otpError" hidden></div>
+          <button class="btn btn-primary auth-submit" id="otpBtn" type="submit">Verify & sign in</button>
+        </form>
+        <div class="otp-foot">
+          <span id="otpExpiry" class="muted"></span>
+          <button class="btn btn-sm" id="resendBtn" type="button" disabled>Resend code</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>
