@@ -18,6 +18,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/PAkash7/InterviewGym?style=flat-square&color=7c6cf2)](https://github.com/PAkash7/InterviewGym/commits)
 [![Issues](https://img.shields.io/github/issues/PAkash7/InterviewGym?style=flat-square&color=7c6cf2)](https://github.com/PAkash7/InterviewGym/issues)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2fb47c?style=flat-square)](#-contributing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7c6cf2?style=flat-square)](LICENSE)
 
 [Features](#-features) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [How the judge works](#-how-the-judge-works) · [Architecture](#%EF%B8%8F-architecture--load-balancer) · [Data model](#%EF%B8%8F-data-model) · [Contributing](#-contributing)
 
@@ -520,6 +521,10 @@ If InterviewGym helps your interview prep:
     <img alt="Star history chart" src="https://api.star-history.com/svg?repos=PAkash7/InterviewGym&type=Date" width="70%" />
   </picture>
 </a>
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE). You're free to use, modify and share it; just keep the copyright notice.
 
 ---
 
