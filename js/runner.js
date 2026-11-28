@@ -1,4 +1,4 @@
-/* PrepClay — in-browser Python runner (Pyodide in a Web Worker) + checker harness */
+/* InterviewGym — in-browser Python runner (Pyodide in a Web Worker) + checker harness */
 (function () {
   'use strict';
 

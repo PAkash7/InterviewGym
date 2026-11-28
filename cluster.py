@@ -1,4 +1,4 @@
-"""Run PrepClay as a small cluster: N app instances behind the load balancer.
+"""Run InterviewGym as a small cluster: N app instances behind the load balancer.
 
   .venv/bin/python cluster.py          # 3 instances (default)
   .venv/bin/python cluster.py 4        # 4 instances

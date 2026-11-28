@@ -1,4 +1,4 @@
-/* PrepClay — app shell: state, routing, dashboard, practice, question workspaces */
+/* InterviewGym — app shell: state, routing, dashboard, practice, question workspaces */
 (function () {
   'use strict';
 
@@ -90,7 +90,7 @@
           const r = await fetch(item.path, { method: 'POST', credentials: 'same-origin', headers: JSON_HEADERS, body: JSON.stringify(item.body) });
           if (r.status === 401) { toLogin(); return; }
           if (r.status >= 500 || r.status === 429) break; // server busy/down: retry later
-          if (!r.ok) console.warn('PrepClay: dropped invalid write', item, r.status);
+          if (!r.ok) console.warn('InterviewGym: dropped invalid write', item, r.status);
           q = q.slice(1);
           setOutbox(q);
         }
@@ -315,7 +315,7 @@
         <div class="cert level-${lvl}">
           <div class="cert-inner">
             <span class="cert-corner tl"></span><span class="cert-corner tr"></span><span class="cert-corner bl"></span><span class="cert-corner br"></span>
-            <div class="cert-kicker">PrepClay · Certificate of Achievement</div>
+            <div class="cert-kicker">InterviewGym · Certificate of Achievement</div>
             <h2 class="cert-title" id="certTitle">Congratulations!</h2>
             <p class="cert-small">This certificate is proudly presented to</p>
             <div class="cert-name">${esc(USER ? USER.username : 'You')}</div>
@@ -323,7 +323,7 @@
             <p class="cert-body">for completing <b>all ${n} ${LEVEL[lvl]}</b> question${n === 1 ? '' : 's'} in<br><span class="cert-chapter">${esc(g)}</span><span class="cert-sub">${esc(groupSub(key))}</span></p>
             <p class="cert-tribute">“${esc(TRIBUTE[lvl](g))}”</p>
             <div class="cert-foot">
-              <div class="cert-sig"><span class="cert-sig-text">PrepClay</span><i></i><small>Practice Mentor</small></div>
+              <div class="cert-sig"><span class="cert-sig-text">InterviewGym</span><i></i><small>Practice Mentor</small></div>
               <div class="cert-seal" aria-hidden="true">
                 <svg viewBox="0 0 120 120"><defs><radialGradient id="sealg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f7e08a"/><stop offset="1" stop-color="#b8891a"/></radialGradient></defs>
                   ${Array.from({ length: 24 }, (_, i) => `<polygon points="60,4 66,20 54,20" fill="#c99a2e" transform="rotate(${i * 15} 60 60)"/>`).join('')}
@@ -531,7 +531,7 @@
   }
 
   function renderDashboard() {
-    document.title = 'PrepClay';
+    document.title = 'InterviewGym';
     const st = streaks();
     const solved = Object.keys(S.solved).filter((id) => QMAP[id]).length;
     const optimal = Object.entries(S.solved).filter(([id, v]) => QMAP[id] && v.optimal).length;
@@ -590,7 +590,7 @@
       const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `prepclay-progress-${todayKey()}.json`;
+      a.download = `interviewgym-progress-${todayKey()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
@@ -599,7 +599,7 @@
       if (!f) return;
       try {
         const p = JSON.parse(await f.text());
-        if (!p || typeof p !== 'object' || !p.days) throw new Error('not a PrepClay export');
+        if (!p || typeof p !== 'object' || !p.days) throw new Error('not a InterviewGym export');
         await flush(false);
         await drainOutbox();
         const res = await api('POST', '/api/progress/import', p);
@@ -679,7 +679,7 @@
 
   function renderPractice(cat) {
     const c = CATMAP[cat];
-    document.title = `${c ? c.name : 'Practice'} · PrepClay`;
+    document.title = `${c ? c.name : 'Practice'} · InterviewGym`;
     const allTags = ['LeetCode', 'Interview', 'Coding Round', 'Code Output', 'Basics', 'DP', 'Graphs'];
     const seg = (key, opts) => `<div class="seg" data-key="${key}">${opts.map(([v, l]) => `<button data-v="${v}" class="${S.filters[key] === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     const sideItem = (id, name, icon, color, list) => `<a class="side-item ${cat === id ? 'active' : ''}" href="#/practice${id === 'all' ? '' : '/' + id}">
@@ -782,7 +782,7 @@
   /* ------------------------------ question shell ------------------------------ */
   function renderQuestion(q) {
     const c = CATMAP[q.cat];
-    document.title = `${q.title} · PrepClay`;
+    document.title = `${q.title} · InterviewGym`;
     const siblings = QS.filter((x) => x.cat === q.cat)
       .sort((a, b) => chapterRank(a) - chapterRank(b) || DIFF_RANK[a.diff] - DIFF_RANK[b.diff] || (a.type === 'mcq') - (b.type === 'mcq'));
     const ch = chapterOf(q);
@@ -1237,7 +1237,7 @@
       S = merge(await api('GET', '/api/state'));
     } catch (e) {
       booted = false;
-      main.innerHTML = `<div class="clay empty">Could not reach the PrepClay server (${esc(e.message)}). Start it with <code>.venv/bin/python server.py</code> and reload.</div>`;
+      main.innerHTML = `<div class="clay empty">Could not reach the InterviewGym server (${esc(e.message)}). Start it with <code>.venv/bin/python server.py</code> and reload.</div>`;
       return;
     }
     backfillCerts();

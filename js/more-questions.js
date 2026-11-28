@@ -1,4 +1,4 @@
-/* PrepClay — question pack 2: 10–20 extra questions for every category.
+/* InterviewGym — question pack 2: 10–20 extra questions for every category.
  * Loaded after questions.js and dsa-chapters.js.
  */
 (function () {

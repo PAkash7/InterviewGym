@@ -1,4 +1,4 @@
-/* PrepClay — login / register / OTP flow */
+/* InterviewGym — login / register / OTP flow */
 (function () {
   'use strict';
   const $ = (s) => document.querySelector(s);

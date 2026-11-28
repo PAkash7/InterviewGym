@@ -1,4 +1,4 @@
-/* PrepClay — DSA chapters: every chapter has Easy, Mid-level and Advanced questions.
+/* InterviewGym — DSA chapters: every chapter has Easy, Mid-level and Advanced questions.
  * Loaded after questions.js. Adds chapter metadata, tags existing DSA questions with
  * their chapter + space complexity, and adds new chapter questions.
  */

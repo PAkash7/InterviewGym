@@ -1,4 +1,4 @@
-/* PrepClay — question bank.
+/* InterviewGym — question bank.
  * Types:
  *   mcq  : { q, options, answer, explain, code? }
  *   code : Python function graded against a reference `solution`, visible `examples`,

@@ -1,4 +1,4 @@
-"""PrepClay load balancer — a small reverse proxy in front of several server.py instances.
+"""InterviewGym load balancer — a small reverse proxy in front of several server.py instances.
 
   * Least-connections balancing (ties broken round-robin).
   * Active health checks: GET /api/health on every backend every few seconds.
@@ -128,7 +128,7 @@ async def proxy(request: Request) -> Response:
     while True:
         b = pick(tried)
         if b is None:
-            return JSONResponse({"error": "No PrepClay instance is available right now. Please retry in a moment."},
+            return JSONResponse({"error": "No InterviewGym instance is available right now. Please retry in a moment."},
                                 status_code=503)
         tried.add(b)
         b.active += 1
@@ -191,5 +191,5 @@ if __name__ == "__main__":
 
     host = os.environ.get("LB_HOST", "127.0.0.1")
     port = int(os.environ.get("LB_PORT", "8000"))
-    log.info("PrepClay load balancer on http://%s:%d", host, port)
+    log.info("InterviewGym load balancer on http://%s:%d", host, port)
     uvicorn.run(app, host=host, port=port, log_level="warning", proxy_headers=False)

@@ -1,4 +1,4 @@
-"""PrepClay server: accounts, password + OTP login, per-user progress, static files.
+"""InterviewGym server: accounts, password + OTP login, per-user progress, static files.
 
 Run:  .venv/bin/python server.py      (then open http://localhost:8000)
 
@@ -308,17 +308,17 @@ def _send_email(to: str, code: str, username: str) -> None:
     sender = os.environ.get("SMTP_FROM") or os.environ["SMTP_USER"]
     mins = OTP_TTL // 60
     msg = EmailMessage()
-    msg["Subject"] = f"{code} is your PrepClay sign-in code"
-    msg["From"] = f"PrepClay <{sender}>" if "<" not in sender else sender
+    msg["Subject"] = f"{code} is your InterviewGym sign-in code"
+    msg["From"] = f"InterviewGym <{sender}>" if "<" not in sender else sender
     msg["To"] = to
     msg.set_content(
-        f"Hi {username},\n\nYour PrepClay sign-in code is: {code}\n\n"
+        f"Hi {username},\n\nYour InterviewGym sign-in code is: {code}\n\n"
         f"It expires in {mins} minutes and can be used once.\n"
         "If you didn't try to sign in, you can ignore this email — your password is still needed to get in.\n"
     )
     msg.add_alternative(
         f"""<div style="font-family:Arial,sans-serif;max-width:440px;margin:auto;padding:28px;background:#f6f7fe;border-radius:24px;color:#2a2c45">
-  <div style="font-size:20px;font-weight:800;margin-bottom:12px">PrepClay</div>
+  <div style="font-size:20px;font-weight:800;margin-bottom:12px">InterviewGym</div>
   <p style="margin:0 0 16px">Hi {username}, here is your sign-in code:</p>
   <div style="font-size:34px;font-weight:900;letter-spacing:8px;text-align:center;padding:16px;background:#ffffff;border-radius:16px">{code}</div>
   <p style="margin:16px 0 0;font-size:13px;color:#6b6f92">Expires in {mins} minutes and works once. If this wasn't you, ignore this email.</p>
@@ -341,7 +341,7 @@ def deliver_otp(user: sqlite3.Row, code: str) -> dict:
         if not user["phone"]:
             raise HTTPException(400, "This account has no mobile number for SMS codes.")
         try:
-            _send_sms(user["phone"], f"Your PrepClay code is {code}. It expires in {OTP_TTL // 60} minutes.")
+            _send_sms(user["phone"], f"Your InterviewGym code is {code}. It expires in {OTP_TTL // 60} minutes.")
         except Exception as e:  # noqa: BLE001
             log.error("SMS send failed: %s", e)
             raise HTTPException(502, "Could not send the SMS code. Please try again later.")
@@ -407,7 +407,7 @@ def require_user(request: Request) -> sqlite3.Row:
 
 
 # ------------------------------------------------------------------ app
-app = FastAPI(title="PrepClay", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="InterviewGym", docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.middleware("http")
@@ -858,7 +858,7 @@ async def import_progress(request: Request, user=Depends(require_user)):
     except ValueError:
         raise HTTPException(400, "Invalid JSON.")
     if not isinstance(data, dict) or not isinstance(data.get("days", {}), dict):
-        raise HTTPException(400, "That doesn't look like a PrepClay export.")
+        raise HTTPException(400, "That doesn't look like a InterviewGym export.")
     with closing(db()) as con:
         snapshot(con, user["id"], "before-import")
         added = import_blob(con, user["id"], data, settings_only_missing=True)
@@ -974,7 +974,7 @@ if __name__ == "__main__":
     if claim_backup(600):  # on start-up, unless another instance backed up in the last 10 min
         backup_database()
     threading.Thread(target=_backup_loop, daemon=True).start()
-    log.info("PrepClay [%s] on http://%s:%d  (OTP channel: %s)", INSTANCE, host, port, OTP_CHANNEL)
+    log.info("InterviewGym [%s] on http://%s:%d  (OTP channel: %s)", INSTANCE, host, port, OTP_CHANNEL)
     # Trust X-Forwarded-For only from the load balancer, so rate limits see the real client IP
     uvicorn.run(app, host=host, port=port, log_level="warning",
                 proxy_headers=True, forwarded_allow_ips=os.environ.get("FORWARDED_ALLOW_IPS", "127.0.0.1"))

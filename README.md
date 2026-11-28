@@ -4,7 +4,7 @@
 
 # InterviewGym
 
-**A daily interview-prep gym for software engineers.** 303 questions across DSA, ML, AI, Git, Docker, backend, CI/CD, system design, databases and DevOps, with an in-browser Python judge that grades correctness **and** time complexity, a GitHub-style streak heatmap, and level-unlock certificates. The app itself is called **PrepClay** and has a soft clay-style UI.
+**A daily interview-prep gym for software engineers.** 303 questions across DSA, ML, AI, Git, Docker, backend, CI/CD, system design, databases and DevOps, with an in-browser Python judge that grades correctness **and** time complexity, a GitHub-style streak heatmap, and level-unlock certificates. Built with a soft clay-style UI.
 
 [![GitHub stars](https://img.shields.io/github/stars/PAkash7/InterviewGym?style=for-the-badge&logo=github&color=7c6cf2&labelColor=2a2c45)](https://github.com/PAkash7/InterviewGym/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/PAkash7/InterviewGym?style=for-the-badge&logo=github&color=7c6cf2&labelColor=2a2c45)](https://github.com/PAkash7/InterviewGym/network/members)
@@ -21,7 +21,7 @@
 
 [Features](#-features) · [Screenshots](#-screenshots) · [Quick start](#-quick-start) · [How the judge works](#-how-the-judge-works) · [Architecture](#%EF%B8%8F-architecture--load-balancer) · [Data model](#%EF%B8%8F-data-model) · [Contributing](#-contributing)
 
-<img src="docs/screenshots/dashboard.png" alt="PrepClay dashboard with streak heatmap, stats and certificates" width="92%" />
+<img src="docs/screenshots/dashboard.png" alt="InterviewGym dashboard with streak heatmap, stats and certificates" width="92%" />
 
 <sub>⭐ <b>If InterviewGym helps you prepare, please star the repo.</b> It helps other learners find it.</sub>
 
